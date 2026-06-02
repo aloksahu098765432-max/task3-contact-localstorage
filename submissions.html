@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Submissions</title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+</head>
+
+<body>
+
+    <h1>All Submissions</h1>
+
+    <ul id="list"></ul>
+
+    <script>
+
+        let submissions =
+        JSON.parse(
+            localStorage.getItem("contacts")
+        ) || [];
+
+        let list =
+        document.getElementById("list");
+
+        submissions.forEach(function(item){
+
+            list.innerHTML +=
+            `<li>
+                ${item.name}
+                -
+                ${item.email}
+                -
+                ${item.message}
+            </li>`;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
